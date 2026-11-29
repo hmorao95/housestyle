@@ -177,6 +177,17 @@ def test_line_styles():
     assert ":" not in {h.get_linestyle() for h in (h1, h2, h3, h4, hd)}
 
 
+def test_bounds_second_series():
+    _, ax = hs.figure(1, 1)
+    x = [1, 2, 3]
+    lo, hi = hs.bounds(ax, x, [0, 0, 0], [1, 1, 1], 2)
+    for h in (lo, hi):
+        assert (h.get_linestyle(), h.get_color(), h.get_linewidth()) == ("--", hs.SECOND, 0.9)
+        assert h.get_label() == "_nolegend_"
+    with pytest.raises(ValueError):
+        hs.bounds(ax, x, [0, 0, 0], [1, 1, 1], 1)
+
+
 def test_dash_patterns_scale_with_width_like_matlab():
     assert matplotlib.rcParams["lines.dashed_pattern"] == [4.0, 4.0]
     assert matplotlib.rcParams["lines.dashdot_pattern"] == [4.0, 1.0, 2.0, 1.0]

@@ -8,14 +8,14 @@
 """
 from ._style import (BAND, DATA, FOURTH, GREY, INK, LATEX_SCALE, MAIN, RC, SECOND, STACK,
                      THIRD, YELLOW, use)
-from .core import (band, bars, colorbar, event, export, figure, finish, fit, hline, irf, legend,
+from .core import (band, bars, bounds, colorbar, event, export, figure, finish, fit, hline, irf, legend,
                    line, note, outdir, shade, tex, tickaligned, vline, years, yyaxis, zero)
 
-__version__ = "1.1.0"
+__version__ = "1.2.0"
 
 __all__ = [
     "figure", "fit", "finish", "legend", "years", "tex", "yyaxis", "colorbar", "tickaligned",
-    "irf", "line", "band", "zero", "shade", "event", "bars", "note", "hline", "vline",
+    "irf", "line", "band", "bounds", "zero", "shade", "event", "bars", "note", "hline", "vline",
     "outdir", "export", "use", "RC", "LATEX_SCALE",
     "MAIN", "BAND", "DATA", "SECOND", "THIRD", "FOURTH", "GREY", "YELLOW", "STACK", "INK",
 ]

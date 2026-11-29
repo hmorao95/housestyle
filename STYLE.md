@@ -26,6 +26,9 @@ choices you make in each figure script.
   drawn before its band.
 - Band: `[0 0.5 1]` at alpha 0.5, no edge (`hs.band`). The black line reads navy
   through it. `hs.irf` draws line, band, zero line and labels in one call.
+- Band of a second series (two models in one panel): its lower and upper bounds as thin
+  lines, 0.9 pt, in that series' color and dash (`hs.bounds(ax, x, lo, hi, 2)`). Only
+  the first series is shaded.
 - One observed series on its own: MATLAB blue, 1.5 pt (`hs.line(ax, x, y, "data")`).
 - Several series: black solid, then orange `--`, green `-.`, purple with small dots
   (`hs.line(ax, x, y, k)`). Line style as well as color tells series apart, so the

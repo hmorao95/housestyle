@@ -475,6 +475,24 @@ def band(ax: Axes, x: Any, lo: Any, hi: Any, color: Any = S.BAND,
                            linewidth=0, zorder=2, label="_nolegend_")
 
 
+def bounds(ax: Axes, x: Any, lo: Any, hi: Any, k: int | str = 2,
+           linewidth: float = 0.9) -> tuple[Line2D, Line2D]:
+    """Band of a second series as two thin lines, kept out of the legend.
+
+    Only the first series gets a shaded band; two shaded bands in one panel cannot be
+    told apart in print. The band of series k (2 to 4) is drawn instead as its lower and
+    upper bound, in the color and dash of that series at 0.9 pt, half the width of its
+    median, so the median still reads as the main line.
+    """
+    key = _SERIES_NAMES.get(k.lower(), None) if isinstance(k, str) else k
+    if key not in (2, 3, 4):
+        raise ValueError("bounds() is for series 2 to 4; shade series 1 with band().")
+    style = {kk: v for kk, v in _SERIES[key].items() if kk in ("color", "linestyle")}
+    lines = [ax.plot(x, y, linewidth=linewidth, zorder=2, label="_nolegend_", **style)[0]
+             for y in (lo, hi)]
+    return lines[0], lines[1]
+
+
 def zero(ax: Axes) -> Line2D | None:
     """Dashed zero line under the data, only when 0 lies strictly inside the y-limits."""
     if getattr(ax, "_housestyle_zero", None) is not None:
